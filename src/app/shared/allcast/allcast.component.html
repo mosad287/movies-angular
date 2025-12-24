@@ -1,0 +1,159 @@
+<div>
+  <div class="bg-zinc-800">
+    <div
+      class="py-5 container bg-zinc-800 flex flex-col sm:!flex-row items-center justify-start gap-5"
+    >
+      <img
+        [src]="path + details().poster_path"
+        alt="error"
+        class="w-[50%] sm:w-[30%] md:!w-[20%] lg:!w-[10%]"
+      />
+      <div class="flex flex-col sm:!items-start gap-3">
+        <h1 class="text-2xl text-center">
+          {{ type() === "movie" ? details().title : details().name }} {{ "" }}
+          <span class="text-gray-500">
+            {{ details().release_date | date : "yyyy" }}
+          </span>
+        </h1>
+        <p
+          (click)="_Location.back()"
+          class="text-gray-500 flex flex-row items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to main
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="container w-full flex flex-col lg:!flex-row justify-around gap-8 py-10"
+  >
+    <div class="w-[60] lg:!w-[40%]">
+      <h1 class="text-3xl font-semibold mb-7">
+        Cast <span class="text-blue-400">{{ cast().length }}</span>
+      </h1>
+
+      <div class="flex flex-col items-center justify-center gap-5">
+        @for (item of cast(); track item.id) {
+        <div
+          class="flex flex-col sm:!flex-row items-center justify-start gap-2 bg-zinc-800"
+        >
+          <img
+            [src]="path + item.profile_path"
+            (error)="hundelError($event)"
+            alt="error"
+            class="w-[40%] sm:!w-[30%] lg:!w-[40%] cursor-pointer"
+            [routerLink]="['/person', item.id, 'name', item.name]"
+          />
+          <div>
+            <div class="p-3">
+              <h1 class="text-[20px]">{{ item.name }}</h1>
+              <h1 class="text-gray-500">{{ item.character }}</h1>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="w-[60] lg:!w-[40%]">
+      <h1 class="text-3xl font-semibold mb-7">
+        Crew <span class="text-blue-400">{{ crew().length }}</span>
+      </h1>
+      <div class="flex flex-col items-center justify-center gap-5">
+        <h1 class="text-2xl text-blue-400 font-semibold mb-7">Directing</h1>
+
+        @for (item of direction(); track item.id) {
+        <div
+          key="{i}"
+          class="flex flex-col sm:!flex-row items-center justify-start gap-2 bg-zinc-800"
+        >
+          <img
+            [src]="path + item.profile_path"
+            (error)="hundelError($event)"
+            alt="error"
+            class="w-[40%] sm:!w-[30%] lg:!w-[40%] cursor-pointer"
+            [routerLink]="['/person', item.id, 'name', item.name]"
+          />
+          <div>
+            <div class="p-3">
+              <h1 class="text-[20px]">{{ item.name }}</h1>
+              <h1 class="text-gray-500">{{ item.job }}</h1>
+            </div>
+          </div>
+        </div>
+        }
+
+        <h1 class="text-2xl text-blue-400 font-semibold mb-7">Productions</h1>
+
+        @for (item of production(); track item.id) {
+        <div
+          key="{i}"
+          class="flex flex-col sm:!flex-row items-center justify-start gap-2 bg-zinc-800"
+        >
+          <img
+            [src]="path + item.profile_path"
+            (error)="hundelError($event)"
+            alt="error"
+            class="w-[40%] sm:!w-[30%] lg:!w-[40%] cursor-pointer"
+            [routerLink]="['/person', item.id, 'name', item.name]"
+          />
+          <div>
+            <div class="p-3">
+              <h1 class="text-[20px]">{{ item.name }}</h1>
+              <h1 class="text-gray-500">{{ item.job }}</h1>
+            </div>
+          </div>
+        </div>
+        }
+
+        <h1 class="text-2xl text-blue-400 font-semibold mb-7">Writing</h1>
+
+        @for (item of writings(); track item.id) {
+        <div
+          key="{i}"
+          class="flex flex-col sm:!flex-row items-center justify-start gap-2 bg-zinc-800"
+        >
+          <img
+            [src]="path + item.profile_path"
+            (error)="hundelError($event)"
+            alt="error"
+            class="w-[40%] sm:!w-[30%] lg:!w-[40%] cursor-pointer"
+            [routerLink]="['/person', item.id, 'name', item.name]"
+          />
+          <div>
+            <div class="p-3">
+              <h1 class="text-[20px]">{{ item.name }}</h1>
+              <h1 class="text-gray-500">{{ item.job }}</h1>
+            </div>
+          </div>
+        </div>
+        }
+
+        <h1 class="text-2xl text-blue-400 font-semibold mb-7">Crew</h1>
+
+        @for (item of otherCrew(); track item.id) {
+        <div
+          key="{i}"
+          class="flex flex-col sm:!flex-row items-center justify-start gap-2 bg-zinc-800"
+        >
+          <img
+            [src]="path + item.profile_path"
+            (error)="hundelError($event)"
+            alt="error"
+            class="w-[40%] sm:!w-[30%] lg:!w-[40%] cursor-pointer"
+            [routerLink]="['/person', item.id, 'name', item.name]"
+          />
+          <div>
+            <div class="p-3">
+              <h1 class="text-[20px]">{{ item.name }}</h1>
+              <h1 class="text-gray-500">{{ item.job }}</h1>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

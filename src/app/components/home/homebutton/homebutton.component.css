@@ -1,0 +1,18 @@
+button:hover {
+  cursor: pointer;
+}
+
+.homeButton {
+  padding: 4px 10px;
+  border: solid white 1px;
+  border-radius: 6px;
+  color: white;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.homeButton:hover {
+  background-color: white;
+  color: black;
+  border: black;
+}

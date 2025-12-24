@@ -1,0 +1,79 @@
+<div class="py-10 px-3 flex flex-col items-center lg:!items-start gap-5">
+  <div
+    class="flex flex-row flex-wrap justify-center lg:!justify-start gap-10 w-full"
+  >
+    <i
+      class="fa-brands fa-facebook text-2xl text-blue-400 cursor-pointer hover:text-blue-700"
+      (click)="window('https://www.facebook.com/' + externalIDs().facebook_id)"
+    ></i>
+
+    <i
+      class="fa-brands fa-twitter text-2xl text-blue-400 cursor-pointer hover:text-blue-700"
+      (click)="window('https://twitter.com/' + externalIDs().twitter_id)"
+    ></i>
+
+    <i
+      class="fa-brands fa-instagram text-2xl text-blue-400 cursor-pointer hover:text-blue-700"
+      (click)="
+        window('https://www.instagram.com/' + externalIDs().instagram_id)
+      "
+    ></i>
+
+    <i
+      class="fa-solid fa-house text-2xl text-blue-400 cursor-pointer hover:text-blue-700"
+      (click)="window(movieDetails().homepage)"
+    ></i>
+  </div>
+
+  <div class="text-center lg:text-start">
+    <h1 class="text-[20px] mb-2 font-semibold">Status</h1>
+    <h1 class="text-blue-400 font-semibold">{{ movieDetails().status }}</h1>
+  </div>
+
+  <div class="text-center lg:text-start">
+    <h1 class="text-[20px] mb-2 font-semibold">Original Language</h1>
+    <h1 class="text-blue-400 font-semibold text-center lg:text-start">
+      {{
+        movieDetails().original_language
+          ? movieDetails().original_language.toUpperCase()
+          : ""
+      }}
+    </h1>
+  </div>
+
+  <div class="text-center lg:text-start">
+    <h1 class="text-[20px] mb-2 font-semibold">Budget</h1>
+    <h1 class="text-blue-400 font-semibold">
+      {{
+        movieDetails().budget
+          ? movieDetails().budget.toLocaleString("en-Us")
+          : "--"
+      }}
+    </h1>
+  </div>
+
+  <div class="text-center lg:text-start">
+    <h1 class="text-[20px] mb-2 font-semibold">Revenue</h1>
+    <h1 class="text-blue-400 font-semibold">
+      $
+      {{
+        movieDetails().revenue
+          ? movieDetails().revenue.toLocaleString("en-Us")
+          : "--"
+      }}
+    </h1>
+  </div>
+
+  <div>
+    <h1 class="text-3xl text-blue-400 font-bold mb-3">Keywords</h1>
+    <div class="flex flex-row items-start flex-wrap gap-2">
+      @for (keyword of movieKeywords(); track keyword.id) {
+      <span
+        class="bg-white p-1 rounded-[5px] text-black cursor-pointer hover:scale-[1.2] hover:bg-zinc-800 hover:text-blue-400 hover:font-semibold"
+      >
+        {{ keyword.name }}
+      </span>
+      }
+    </div>
+  </div>
+</div>

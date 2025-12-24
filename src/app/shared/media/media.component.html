@@ -1,0 +1,91 @@
+<div class="space-y-7">
+  <h1 class="text-blue-400 text-3xl font-semibold">Media</h1>
+
+  <div class="relative w-full overflow-hidden">
+    <div
+      class="flex items-center flex-wrap overflow-hidden scrollbar-hide scroll-smooth px-8 gap-8"
+    >
+      @for (tab of tabs(); track $index) {
+      <button
+        (click)="activeTab.set(tab.name)"
+        class="pb-2 font-semibold tracking-wide relative transition-colors duration-300 flex flex-row"
+        [ngClass]="{
+          'text-purple-500 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-purple-500':
+            activeTab() === tab.name,
+          'text-gray-300 hover:text-white': activeTab() !== tab.name
+        }"
+      >
+        {{ tab.name }}
+      </button>
+      }
+    </div>
+  </div>
+
+  <div class="myshadow">
+    <!--  videos  -->
+
+    @if (activeTab() === 'VIDEOS') {
+    <div class="bg-zinc-800 p-2 rounded-[6px]">
+      @if (videos().length) {
+      <div class="flex flex-row gap-3 overflow-x-auto">
+        @for (video of videos().slice(0,6); track $index) {
+
+        <iframe
+          width="100%"
+          height="315"
+          [src]="getSafeUrl(video.key)"
+          title="{video.name}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          class="rounded-xl shadow-md mb-2"
+        ></iframe>
+
+        }
+      </div>
+      }@else {
+      <h1 class="pl-2">! No videos have been adedd</h1>
+      }
+    </div>
+    }
+
+    <!--  backdrops  -->
+    @if (activeTab() === 'BACKDROPS') {
+    <div class="bg-zinc-800 p-2 rounded-[6px]">
+      @if (backdrops().length) {
+      <div class="flex flex-row gap-3 overflow-x-auto">
+        @for (backdrop of backdrops().slice(0,10); track $index) {
+
+        <img
+          [src]="path + backdrop.file_path"
+          alt="erorr"
+          class="w-[70%] sm:!w-[50%] md:!w-[40%] lg:!w-[30%] rounded-[6px] mb-2"
+        />
+        }
+      </div>
+      }@else {
+      <h1 class="pl-2">! No backdrops have been adedd</h1>
+      }
+    </div>
+    }
+
+    <!-- posters  -->
+    @if (activeTab() === 'POSTERS') {
+    <div class="bg-zinc-800 p-2 rounded-[6px]">
+      @if (posters().length) {
+      <div class="flex flex-row gap-3 overflow-x-auto">
+        @for (poster of posters().slice(0,10); track $index) {
+
+        <img
+          [src]="path + poster.file_path"
+          alt="erorr"
+          class="w-[70%] sm:!w-[50%] md:!w-[40%] lg:!w-[30%] rounded-[6px] mb-2"
+        />
+        }
+      </div>
+      }@else {
+      <h1 class="pl-2">! No posters have been adedd</h1>
+      }
+    </div>
+    }
+  </div>
+</div>

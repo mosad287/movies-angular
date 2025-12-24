@@ -1,0 +1,18 @@
+<div class="space-y-3 py-8">
+  <h1 class="text-blue-400 text-4xl font-semibold mb-8">Top Movies</h1>
+
+  <div
+    class="flex flex-row items-center justify-center gap-5 flex-wrap px-0 md:!px-5"
+  >
+    @for (movie of topRatedMovies().results; track movie.id) { @if
+    (movie.vote_average >= 8.52) {
+    <app-card
+      [type]="'movie'"
+      [id]="movie.id"
+      [image]="movie.poster_path"
+      [title]="movie.title"
+      [rate]="movie.vote_average"
+    ></app-card>
+    } }
+  </div>
+</div>

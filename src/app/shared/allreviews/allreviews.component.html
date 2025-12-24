@@ -1,0 +1,88 @@
+<div>
+  <div class="bg-zinc-800">
+    <div
+      class="py-5 container bg-zinc-800 flex flex-col sm:!flex-row items-center justify-start gap-5"
+    >
+      <img
+        [src]="path + details().poster_path"
+        alt="error"
+        class="w-[50%] sm:w-[30%] md:!w-[20%] lg:!w-[10%]"
+      />
+      <div class="flex flex-col sm:!items-start gap-3">
+        <h1 class="text-2xl text-center">
+          {{ type() === "movie" ? details().title : details().name }} {{ "" }}
+          <span class="text-gray-500">
+            {{ details().release_date | date : "yyyy" }}
+          </span>
+        </h1>
+        <p
+          (click)="_Location.back()"
+          class="text-gray-500 flex flex-row items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to main
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="container px-3 sm:px-0 py-8 flex flex-col gap-6 items-center justify-center"
+  >
+    @for (review of reviews(); track review.id) {
+    <div
+      class="w-full flex flex-col sm:!flex-row gap-4 bg-zinc-800 px-3 py-5 rounded-[7px]"
+    >
+      <div
+        class="w-[100%] sm:!w-[15%] flex flex-row items-center sm:!items-start justify-center"
+      >
+        <div
+          class="rounded-full w-[60px] h-[60px] flex flex-row items-center justify-center text-2xl bg-neutral-400"
+        >
+          R
+        </div>
+      </div>
+
+      <div class="w-[100%] sm:!w-[80%] flex flex-col gap-5">
+        <div class="text-center sm:!text-start">
+          <h1 class="text-2xl font-bold mb-2">
+            A review by{{ " " }}
+            <span class="text-blue-400">{{ review.author }}</span>
+          </h1>
+          <p>
+            Written by{{ " " }}
+            <span class="text-blue-400 font-bold"> {{ review.author }} </span
+            >{{ " " }} on {{ "" }}
+            <span class="text-blue-400">{{
+              review.updated_at | date : "MMMM d, y"
+            }}</span
+            >{{ " " }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-2xl text-blue-600">Content :-</p>
+          <p class="text-neutral-200 leading-relaxed">
+            @if(review.content.split(" ").length < 15){
+            <span>{{ review.content }}</span>
+            }@else {
+            <span>
+              @if(check()){
+              <span>{{ review.content.split(" ", 15).join(" ") }}</span>
+              }@else {
+              <span>{{ review.content }}</span>
+              }
+              <span
+                (click)="check.set(!check())"
+                class="text-blue-600 hover:text-blue-700 hover:border-b hover:border-blue-700 cursor-pointer"
+                >{{ " " }} {{ check() ? "..Show More" : "Show Less" }}
+              </span></span
+            >
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

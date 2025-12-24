@@ -1,0 +1,76 @@
+<div class="space-y-8">
+  <div class="bg-zinc-800">
+    <div
+      class="py-5 container bg-zinc-800 flex flex-col sm:!flex-row items-center justify-start gap-5"
+    >
+      <img
+        [src]="path + details().poster_path"
+        alt="error"
+        class="w-[50%] sm:w-[30%] md:!w-[20%] lg:!w-[10%]"
+      />
+      <div class="flex flex-col sm:!items-start gap-3">
+        <h1 class="text-2xl text-center">
+          {{ details().name }} {{ "" }}
+          <span class="text-gray-500">
+            {{ details().release_date | date : "yyyy" }}
+          </span>
+        </h1>
+        <p
+          (click)="_Location.back()"
+          class="text-gray-500 flex flex-row items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to main
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col items-center justify-center container gap-7">
+    @for (season of details().seasons; track season.id) {
+
+    <div
+      class="flex w-[70%] sm:!w-[60%] md:!w-[100%] flex-col md:!flex-row gap-4 bg-zinc-800 rounded-[7px]"
+    >
+      <div class="w-[100%] md:!w-[20%]">
+        <img
+          [src]="path + season.poster_path"
+          (error)="hundelError($event)"
+          class="w-[100%]"
+          alt="error"
+        />
+      </div>
+      <div
+        class="w-[100%] md:!w-[65%] flex flex-col items-center md:!items-start flex-wrap gap-5 px-3 py-5"
+      >
+        <div
+          class="flex flex-col md:!flex-row gap-6 items-center md:!items-start"
+        >
+          <h1 class="text-2xl">{{ season.name }}</h1>
+          <h1
+            class="bg-white text-zinc-800 px-2 rounded-[5px] flex flex-row items-center gap-1 font-bold"
+          >
+            <i class="fa-solid fa-star"></i>
+            {{ season.vote_average }}
+          </h1>
+
+          <h1 class="font-bold">
+            {{ season.air_date | date : "yyyy" }} |
+            {{ season.episode_count }} Episodes
+          </h1>
+        </div>
+        <div>
+          <h1>
+            {{
+              season.overview
+                ? season.overview.split(" ", 40).join(" ")
+                : "! There is no Overview for this Season"
+            }}{{ " " }}
+            ...
+          </h1>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

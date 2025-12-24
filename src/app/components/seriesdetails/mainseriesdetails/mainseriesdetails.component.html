@@ -1,0 +1,10 @@
+@if (loading()) {
+<app-loading></app-loading>
+}@else {
+<app-details
+  [type]="'series'"
+  [details]="seriesDetails()"
+  [cast]="cast()"
+  [crew]="crew()"
+></app-details>
+}

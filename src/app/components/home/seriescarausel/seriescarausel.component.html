@@ -1,0 +1,21 @@
+<div class="space-y-3 py-8">
+  <h1 class="text-blue-400 text-4xl font-semibold mb-8">Series</h1>
+
+  @if (popularSeries()) {
+  <owl-carousel-o [options]="customOptions">
+    @for (series of popularSeries()?.results; track series.id) {
+
+    <ng-template carouselSlide>
+      <div class="px-6 sm:px-4">
+        <img
+          [routerLink]="['/series', series.id, 'name', series.name]"
+          class="w-3/4 sm:w-full cursor-pointer"
+          [src]="Url + series.poster_path"
+          [alt]="series.name"
+        />
+      </div>
+    </ng-template>
+    }
+  </owl-carousel-o>
+  }
+</div>

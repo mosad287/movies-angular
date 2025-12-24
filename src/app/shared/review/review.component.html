@@ -1,0 +1,70 @@
+<div class="space-y-5 my-11">
+  <h1 class="text-blue-400 text-3xl font-semibold">Social</h1>
+  <div class="space-y-4">
+    <h1 class="pl-3">REVIEWS {{ reviews().length }}</h1>
+    <div
+      class="flex flex-col sm:!flex-row gap-4 bg-zinc-800 px-3 py-5 rounded-[7px]"
+    >
+      @if (reviews().length) {
+
+      <div
+        class="w-[100%] sm:!w-[15%] flex flex-row items-center sm:!items-start justify-center"
+      >
+        <div
+          class="rounded-full w-[60px] h-[60px] flex flex-row items-center justify-center text-2xl bg-neutral-400"
+        >
+          R
+        </div>
+      </div>
+
+      <div class="w-[100%] sm:!w-[80%] flex flex-col gap-5">
+        <div class="text-center sm:!text-start">
+          <h1 class="text-2xl font-bold mb-2">
+            A review by{{ " " }}
+            <span class="text-blue-400">{{ review().author }}</span>
+          </h1>
+          <p>
+            Written by{{ " " }}
+            <span class="text-blue-400 font-bold"> {{ review().author }} </span
+            >{{ " " }} on {{ "" }}
+            <span class="text-blue-400">{{
+              review().updated_at | date : "MMMM d, y"
+            }}</span
+            >{{ " " }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-2xl text-blue-600">Content :-</p>
+          <p class="text-neutral-200 leading-relaxed">
+            @if(review().content.split(" ").length < 15){
+            <span>{{ review().content }}</span>
+            }@else {
+            <span
+              >{{ hundelContent() }}
+              <span
+                (click)="check.set(!check())"
+                class="text-blue-600 hover:text-blue-700 hover:border-b hover:border-blue-700 cursor-pointer"
+                >{{ check() ? "Show More" : "Show Less" }}
+              </span></span
+            >
+            }
+          </p>
+        </div>
+      </div>
+
+      }@else {
+      <h1>! We don't have any reviews</h1>
+      }
+    </div>
+  </div>
+
+  @if (reviews().length>1) {
+  <h1
+    [routerLink]="['/' + type(), id(), 'name', name(), 'reviews']"
+    class="text-blue-400 font-bold cursor-pointer hover:text-white"
+  >
+    View All Reviews
+  </h1>
+  }
+</div>

@@ -1,0 +1,12 @@
+<div>
+  @if (loading()) {
+  <app-loading></app-loading>
+  }@else {
+  <app-details
+    [type]="'movie'"
+    [details]="movieDetails()"
+    [cast]="cast()"
+    [crew]="crew()"
+  ></app-details>
+  }
+</div>

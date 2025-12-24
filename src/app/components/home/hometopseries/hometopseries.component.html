@@ -1,0 +1,18 @@
+<div class="space-y-3 py-8">
+  <h1 class="text-blue-400 text-4xl font-semibold mb-8">Top Series</h1>
+
+  <div
+    class="flex flex-row items-center justify-center gap-5 flex-wrap px-0 md:!px-5"
+  >
+    @for (series of topRatedSeries().results; track series.id) { @if
+    (series.vote_average >= 8.7) {
+    <app-card
+      [type]="'series'"
+      [id]="series.id"
+      [image]="series.poster_path"
+      [title]="series.name"
+      [rate]="series.vote_average"
+    ></app-card>
+    } }
+  </div>
+</div>

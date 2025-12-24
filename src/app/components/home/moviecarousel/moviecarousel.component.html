@@ -1,0 +1,21 @@
+<div class="space-y-3 py-8">
+  <h1 class="text-blue-400 text-4xl font-semibold mb-8">Movies</h1>
+
+  @if (popularMovies()) {
+  <owl-carousel-o [options]="customOptions">
+    @for (movie of popularMovies()?.results; track movie.id) {
+
+    <ng-template carouselSlide>
+      <div class="px-6 sm:px-4">
+        <img
+          [routerLink]="['/movie', movie.id, 'name', movie.title]"
+          class="w-3/4 sm:w-full cursor-pointer"
+          [src]="Url + movie.poster_path"
+          [alt]="movie.title"
+        />
+      </div>
+    </ng-template>
+    }
+  </owl-carousel-o>
+  }
+</div>

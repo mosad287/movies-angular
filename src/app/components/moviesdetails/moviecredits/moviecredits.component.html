@@ -1,0 +1,5 @@
+@if (loading()) {
+<app-loading></app-loading>
+}@else {
+<app-credits [type]="'movie'" [cast]="cast()"></app-credits>
+}

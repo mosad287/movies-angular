@@ -1,0 +1,157 @@
+<div class="bg-zinc-800 shadow-[0_4px_10px_rgba(255,255,255,0.2)]">
+  <nav class="bg-zinc-800 border-gray-200 container px-2">
+    <div
+      class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-1"
+    >
+      <h1 class="flex items-center text-[23px] space-x-3 lg:w-[10%]">Movies</h1>
+
+      <button
+        data-collapse-toggle="navbar-default"
+        type="button"
+        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+        aria-controls="navbar-default"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Open main menu</span>
+        <svg
+          class="w-5 h-5"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 17 14"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M1 1h15M1 7h15M1 13h15"
+          />
+        </svg>
+      </button>
+
+      <div
+        class="hidden w-full lg:flex lg:items-center lg:justify-between lg:w-[88%]"
+        id="navbar-default"
+      >
+        <ul
+          class="font-medium flex flex-col p-4 lg:p-0 lg:flex-row lg:space-x-8 lg:border-0 max-h-[120px] overflow-y-auto"
+        >
+          <li>
+            <a
+              routerLinkActive="!text-white"
+              routerLink="/home"
+              class="block py-2 px-3 text-gray-400 hover:text-white lg:p-0 cursor-pointer"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              routerLinkActive="!text-white"
+              routerLink="/movies"
+              class="block py-2 px-3 text-gray-400 hover:text-white lg:p-0 cursor-pointer"
+              >Movies</a
+            >
+          </li>
+          <li>
+            <a
+              routerLinkActive="!text-white"
+              routerLink="/series"
+              class="block py-2 px-3 text-gray-400 hover:text-white lg:p-0 cursor-pointer"
+              >Series</a
+            >
+          </li>
+          <li>
+            <a
+              routerLinkActive="!text-white"
+              routerLink="/contact"
+              class="block py-2 px-3 text-gray-400 hover:text-white lg:p-0 cursor-pointer"
+              >Contact Us</a
+            >
+          </li>
+        </ul>
+
+        <div
+          class="flex flex-col lg:flex-row items-center flex-wrap lg:flex-nowrap gap-1"
+        >
+          <div class="relative w-full" #searchBox>
+            <div
+              class="flex flex-row items-center justify-center gap-3 w-full mt-2 flex-wrap lg:flex-nowrap"
+            >
+              <input
+                [(ngModel)]="name"
+                (input)="getSearch()"
+                type="text"
+                id="first_name"
+                class="mb-1 bg-gray-50 border placeholder-gray-400 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-white focus:border-white block w-full p-2.5"
+                placeholder="search"
+                required
+              />
+
+              <button
+                [ngClass]="{
+              'text-red-700 border-red-700 hover:bg-red-800 ' : checkType() === 'movie',
+              'text-green-700 border-green-700 hover:bg-green-800 ' : checkType() === 'series',
+            }"
+                (click)="
+                  checkType() === 'movie'
+                    ? checkType.set('series')
+                    : checkType.set('movie')
+                "
+                type="button"
+                class="mt-1 flex flex-row flex-nowrap gap-1 hover:text-white border focus:outline-none font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+              >
+                <span>{{
+                  checkType() === "movie" ? "Series " : "Movie "
+                }}</span>
+                Search
+              </button>
+
+              <button
+                type="button"
+                class="mt-1 text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:outline-none font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+              >
+                Login
+              </button>
+            </div>
+
+            @if (showResult()) {
+            <ul
+              class="absolute w-full p-0 mt-3 bg-zinc-800 text-white max-h-[300px] overflow-auto z-50 rounded-[10px]"
+            >
+              @for (result of searchDate(); track result.id) {
+              <li
+                (click)="hundelNavigateToDetails(result)"
+                class="flex justify-between border border-r-0 border-l-0 mb-2 border-blue-500 rounded-[10px] py-3 px-4 hover:scale-[98%] hover:bg-cyan-800 cursor-pointer"
+              >
+                @if (result.poster_path) {
+                <img
+                  [src]="path + result.poster_path"
+                  class="w-10 h-10 rounded-full"
+                  alt="error"
+                />
+                }@else {
+                <div
+                  class="rounded-full w-[40px] h-[40px] flex items-center justify-center text-2xl bg-neutral-400"
+                >
+                  R
+                </div>
+                }
+
+                <p class="ps-2">
+                  {{
+                    checkType() === "movie"
+                      ? result.original_title?.split(" ", 3)?.join(" ")
+                      : result.original_name?.split(" ", 3)?.join(" ")
+                  }}
+                </p>
+              </li>
+              }
+            </ul>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>

@@ -1,0 +1,141 @@
+<div
+  [ngStyle]="{
+    backgroundImage:
+      'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(https://image.tmdb.org/t/p/w600_and_h900_bestv2' +
+      details().backdrop_path +
+      ')',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat'
+  }"
+  class="flex flex-col lg:!flex-row items-center justify-between gap-6 py-4 sm:!py-8 px-4 sm:!px-8 lg:!px-15"
+>
+  <div
+    class="flex flex-row items-center justify-center w-[80%] sm:!w-[60%] md:!w-[50%] lg:!w-[30%]"
+  >
+    <img
+      [src]="imagePath + details().poster_path"
+      (error)="hundelError($event)"
+      alt="error"
+      class="w-[90%] rounded-lg shadow-[0_0_20px_10px_rgba(0,0,0,0.85)]"
+    />
+  </div>
+  <div class="flex flex-col items-center lg:!items-start space-y-6 w-[70%]">
+    <h1 class="text-3xl text-center font-semibold text-blue-400">
+      {{ type() === "movie" ? "Movie" : "Series" }} - Details
+    </h1>
+    <h1 class="text-3xl text-center lg:!text-start font-semibold">
+      {{ type() == "movie" ? details().title : details().name }}
+    </h1>
+    <div
+      class="flex flex-col md:!flex-row items-center lg:!items-start justify-center gap-4 font-semibold"
+    >
+      <h1 class="text-center">
+        {{
+          type() == "movie" ? details().release_date : details().first_air_date
+        }}
+        {{ " " }}
+        <span>({{ details().original_language.toUpperCase() }})</span>
+      </h1>
+      <div
+        class="flex flex-row items-start justify-center text-center space-x-2 flex-wrap"
+      >
+        <i class="fa-regular fa-hand-point-right text-yellow-500 mt-1"></i>
+
+        @for (gener of details().genres; track $index) {
+        <h1>{{ gener.name }} {{ " " }}</h1>
+        }
+
+        <i class="fa-regular fa-hand-point-left text-yellow-500 mt-1"></i>
+      </div>
+
+      @if (type()=='movie') {
+
+      <h1 class="text-center">
+        {{ details().runtime / 60 | number : "1.0-0" }} h
+        {{ details().runtime % 60 }} min
+      </h1>
+      }@else {
+      <h1 class="text-center">
+        @for (time of details().episode_run_time; track $index) {
+        <span> Episode Run Time {{ time }} min </span>
+        }
+      </h1>
+      }
+    </div>
+    <h1 class="text-3xl text-start font-semibold text-blue-400">
+      Overview : {{ " " }}
+      <span class="text-white text-[17px]">{{ details().overview }}</span>
+    </h1>
+    <h1 class="text-3xl font-semibold text-blue-400">Casting :</h1>
+
+    <div
+      class="flex flex-col sm:!flex-row items-center justify-center gap-y-3 sm:!space-x-20 w-full"
+    >
+      <div>
+        <h1 class="text-center text-[20px] font-semibold">
+          {{ actingOne() }}
+        </h1>
+        <h1 class="text-center text-amber-400 font-semibold">Acting</h1>
+      </div>
+      <h1>||</h1>
+      <div>
+        <h1 class="text-center text-[20px] font-semibold">
+          {{ actingTwo() }}
+        </h1>
+        <h1 class="text-center text-amber-400 font-semibold">Acting</h1>
+      </div>
+    </div>
+    <div
+      class="flex flex-col sm:!flex-row items-center justify-center w-full gap-y-3 sm:!space-x-10"
+    >
+      <div>
+        <h1 class="text-center text-[20px] font-semibold">
+          {{ productions().length > 0 ? productions()[0].name : "" }}
+        </h1>
+        <h1 class="text-center text-amber-400 font-semibold">Production</h1>
+      </div>
+      <h1>||</h1>
+      <div>
+        <h1 class="text-center text-[20px] font-semibold">
+          {{ directing().length > 0 ? directing()[0].name : "" }}
+        </h1>
+        <h1 class="text-center text-amber-400 font-semibold">Directing</h1>
+      </div>
+      <h1>||</h1>
+      <div>
+        <h1 class="text-center text-[20px] font-semibold">
+          {{ productions().length > 1 ? productions()[1].name : "" }}
+        </h1>
+        <h1 class="text-center text-amber-400 font-semibold">Production</h1>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-row items-center justify-center flex-wrap w-full gap-3 sm:!space-x-10 md:!space-x-20 my-4"
+    >
+      <div class="flex flex-col items-center justify-center cursor-pointer">
+        <i class="text-xl fa-solid fa-file-circle-plus text-green-500"></i>
+        <h1 class="font-semibold text-center">Add Watchlist</h1>
+      </div>
+      <div class="flex flex-col items-center justify-center cursor-pointer">
+        <i class="text-xl fa-regular fa-star text-yellow-500"></i>
+        <h1 class="font-semibold text-center">Rate movies</h1>
+      </div>
+      <div class="flex flex-col items-center justify-center cursor-pointer">
+        <i class="text-xl fa-solid fa-circle-play text-red-500"></i>
+        <h1 class="font-semibold text-center">Add Watchlist</h1>
+      </div>
+    </div>
+
+    <div class="flex flex-row items-center justify-center w-full">
+      <button
+        type="button"
+        (click)="goBack()"
+        class="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+      >
+        Back a step
+      </button>
+    </div>
+  </div>
+</div>

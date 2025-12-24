@@ -1,0 +1,63 @@
+<div class="py-10 container px-3">
+  <h1 class="text-4xl font-semibold mb-3 text-center">Movies</h1>
+  <h1 class="text-3xl font-semibold mb-10 text-center">
+    Page Number
+    <span class="text-blue-400 text-3xl font-semibold">
+      {{ seriesPage() }}
+    </span>
+    From
+    <span class="text-blue-400 text-3xl font-semibold"> 500 </span>
+  </h1>
+
+  @if (loading()) {
+  <app-loading></app-loading>
+  } @else {
+  <div
+    class="flex flex-row items-center justify-center gap-5 flex-wrap px-0 md:!px-5"
+  >
+    @for (series of popularSeries().results; track series.id) {
+    <app-card
+      [type]="'series'"
+      [id]="series.id"
+      [image]="series.poster_path"
+      [title]="series.name"
+      [rate]="series.vote_average"
+    ></app-card>
+    }
+  </div>
+  }
+
+  <div class="flex flex-row items-center justify-center mt-[2em]">
+    <button
+      class="bg-white text-gray-800 px-4 py-2 rounded-l-[5px] text-[15px] flex flex-row"
+      (click)="seriesPage.set(1)"
+      [disabled]="seriesPage() <= 1"
+    >
+      {{ "<<" }}
+    </button>
+    <button
+      class="bg-white text-gray-800 px-4 py-2 mr-2 text-[15px]"
+      (click)="seriesPage.set(seriesPage() - 1)"
+      [disabled]="seriesPage() <= 1"
+    >
+      {{ "<" }}
+    </button>
+
+    <h1 class="mx-4">{{ seriesPage() }}</h1>
+
+    <button
+      class="bg-white text-gray-800 px-4 py-2 text-[15px]"
+      (click)="seriesPage.set(seriesPage() + 1)"
+      [disabled]="seriesPage() >= 500"
+    >
+      >
+    </button>
+    <button
+      class="bg-white text-gray-800 px-4 py-2 rounded-r-[5px] text-[15px] flex flex-row"
+      (click)="seriesPage.set(500)"
+      [disabled]="seriesPage() >= 500"
+    >
+      >>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+@if (loading()) {
+<app-loading></app-loading>
+} @else {
+<app-recommendation
+  [type]="'movie'"
+  [recommendations]="recommendations()"
+></app-recommendation>
+}
